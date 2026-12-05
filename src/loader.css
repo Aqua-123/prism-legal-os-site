@@ -8,3 +8,5 @@
 .site-loader-brand img { display: block; width: clamp(32px, 3vw, 42px); height: auto; filter: brightness(0); }
 .site-loader-credit { color: #39465a; font-size: 13px; font-weight: 500; letter-spacing: .04em; }
 .site-content[data-ready='false'] .hero-actions { animation-play-state: paused; }
+.skip-intro .site-loader { display: none; }
+.js-pending .site-content { visibility: hidden; }

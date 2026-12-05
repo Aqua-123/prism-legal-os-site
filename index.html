@@ -8,6 +8,17 @@
     <link rel="icon" type="image/svg+xml" href="/assets/hero-imgFrame199.svg" />
     <link rel="preload" as="image" href="/assets/workspace-complete-foreground.svg" />
     <title>Prism Legal OS — The Open Source Legal Operating System</title>
+    <script>
+      (function () {
+        var root = document.documentElement, skip = false;
+        try { skip = matchMedia('(prefers-reduced-motion: reduce)').matches || !!location.hash || sessionStorage.getItem('prism-loader-visited') === 'true'; } catch (e) { /* Storage is optional. */ }
+        root.classList.add('js-pending');
+        if (skip) root.classList.add('skip-intro');
+        // Lift the cover even if hydration never runs.
+        setTimeout(function () { root.classList.remove('js-pending'); }, 8000);
+      })();
+    </script>
+    <noscript><style>.site-loader { display: none !important; } .heading-source { opacity: 1 !important; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

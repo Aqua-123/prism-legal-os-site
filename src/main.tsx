@@ -5,6 +5,9 @@ import App from './App';
 import { SiteEntry } from './SiteEntry';
 import './styles.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><SiteEntry><App /></SiteEntry></React.StrictMode>,
-);
+const root = document.getElementById('root')!;
+const page = <React.StrictMode><SiteEntry><App /></SiteEntry></React.StrictMode>;
+
+// Built pages arrive with the content already in place; the dev server sends an empty root.
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, page);
+else ReactDOM.createRoot(root).render(page);

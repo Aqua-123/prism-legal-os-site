@@ -1,5 +1,5 @@
 import { assetUrl } from './assets';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -85,9 +85,13 @@ function PrismLoader({ onReveal, onComplete }: { onReveal: () => void; onComplet
 }
 
 export function SiteEntry({ children }: { children: ReactNode }) {
-  const [skip] = useState(skipIntro);
-  const [ready, setReady] = useState(skip);
-  const [complete, setComplete] = useState(skip);
+  const [ready, setReady] = useState(false);
+  const [complete, setComplete] = useState(false);
+  // The built page always starts with the intro; visitors who skip it switch before the first paint.
+  useLayoutEffect(() => {
+    if (skipIntro()) { setReady(true); setComplete(true); }
+    document.documentElement.classList.remove('js-pending');
+  }, []);
   const reveal = useCallback(() => setReady(true), []);
   const finish = useCallback(() => setComplete(true), []);
   return <>

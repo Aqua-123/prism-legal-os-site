@@ -512,11 +512,13 @@ function ClosingCTA() {
 }
 
 function Footer() {
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   return (
     <footer className="site-footer">
       <a className="brand footer-brand" href="#main" aria-label="Prism home"><Icon name="hero-imgFrame199" /><span>Prism Legal OS</span></a>
       <p className="footer-description">Prism by FuturixAI is a contract litigation management system that transforms complex legal work into faster, smarter, safer decisions.</p>
-      <p>Copyright © {new Date().getFullYear()} FuturixAI. All rights reserved.</p>
+      <p>Copyright © {year} FuturixAI. All rights reserved.</p>
     </footer>
   );
 }
